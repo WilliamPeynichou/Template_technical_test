@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle liste{% endblock %}
+
+{% block body %}
+    <h1>Nouvelle liste</h1>
+
+    {{ include('todo_list/_form.html.twig') }}
+
+    <p><a href="{{ path('app_todo_list_index') }}">Retour</a></p>
+{% endblock %}

@@ -1,0 +1,5 @@
+.git
+.gitignore
+.claude
+app/var
+app/vendor

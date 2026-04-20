@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ todo_list.title }}{% endblock %}
+
+{% block body %}
+    <h1>{{ todo_list.title }}</h1>
+
+    <p>{{ todo_list.description ?: 'Pas de description.' }}</p>
+    <p>Creation : {{ todo_list.createdAt ? todo_list.createdAt|date('Y-m-d H:i') : '' }}</p>
+
+    <p><a class="button" href="{{ path('app_todo_new') }}">Ajouter une todo</a></p>
+
+    <h2>Todos</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Nom de la tache</th>
+                <th>Importance</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for todo in todo_list.todos %}
+            <tr>
+                <td>{{ todo.name }}</td>
+                <td>{{ todo.importanceLabel }}</td>
+                <td class="actions">
+                    <a href="{{ path('app_todo_show', {'id': todo.id}) }}">Voir</a>
+                    <a href="{{ path('app_todo_edit', {'id': todo.id}) }}">Modifier</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="3">Aucune todo dans cette liste.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="actions">
+        <a href="{{ path('app_todo_list_index') }}">Retour</a>
+        <a href="{{ path('app_todo_list_edit', {'id': todo_list.id}) }}">Modifier</a>
+        {{ include('todo_list/_delete_form.html.twig') }}
+    </div>
+{% endblock %}

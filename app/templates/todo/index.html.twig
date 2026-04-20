@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Todos{% endblock %}
+
+{% block body %}
+    <h1>Todos</h1>
+
+    <p><a class="button" href="{{ path('app_todo_new') }}">Nouvelle todo</a></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nom de la tache</th>
+                <th>Liste</th>
+                <th>Importance</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for todo in todos %}
+            <tr>
+                <td>{{ todo.name }}</td>
+                <td>{{ todo.todoList.title }}</td>
+                <td>{{ todo.importanceLabel }}</td>
+                <td class="actions">
+                    <a href="{{ path('app_todo_show', {'id': todo.id}) }}">Voir</a>
+                    <a href="{{ path('app_todo_edit', {'id': todo.id}) }}">Modifier</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">Aucune todo pour le moment.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

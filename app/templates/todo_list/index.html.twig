@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Listes de todos{% endblock %}
+
+{% block body %}
+    <h1>Listes de todos</h1>
+
+    <p><a class="button" href="{{ path('app_todo_list_new') }}">Nouvelle liste</a></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Titre</th>
+                <th>Description</th>
+                <th>Creation</th>
+                <th>Todos</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for todo_list in todo_lists %}
+            <tr>
+                <td>{{ todo_list.title }}</td>
+                <td>{{ todo_list.description ?: '-' }}</td>
+                <td>{{ todo_list.createdAt ? todo_list.createdAt|date('Y-m-d H:i') : '' }}</td>
+                <td>{{ todo_list.todos|length }}</td>
+                <td class="actions">
+                    <a href="{{ path('app_todo_list_show', {'id': todo_list.id}) }}">Voir</a>
+                    <a href="{{ path('app_todo_list_edit', {'id': todo_list.id}) }}">Modifier</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">Aucune liste pour le moment.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

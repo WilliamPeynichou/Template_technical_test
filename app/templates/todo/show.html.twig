@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ todo.name }}{% endblock %}
+
+{% block body %}
+    <h1>{{ todo.name }}</h1>
+
+    <table>
+        <tbody>
+            <tr>
+                <th>Liste</th>
+                <td>{{ todo.todoList.title }}</td>
+            </tr>
+            <tr>
+                <th>Importance</th>
+                <td>{{ todo.importanceLabel }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="actions">
+        <a href="{{ path('app_todo_index') }}">Retour</a>
+        <a href="{{ path('app_todo_edit', {'id': todo.id}) }}">Modifier</a>
+        {{ include('todo/_delete_form.html.twig') }}
+    </div>
+{% endblock %}

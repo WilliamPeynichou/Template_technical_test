@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier une liste{% endblock %}
+
+{% block body %}
+    <h1>Modifier une liste</h1>
+
+    {{ include('todo_list/_form.html.twig', {'button_label': 'Mettre a jour'}) }}
+
+    <div class="actions">
+        <a href="{{ path('app_todo_list_index') }}">Retour</a>
+        {{ include('todo_list/_delete_form.html.twig') }}
+    </div>
+{% endblock %}
